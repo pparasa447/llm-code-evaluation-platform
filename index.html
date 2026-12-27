@@ -8,6 +8,29 @@ const add=(p,k,v)=>{const a=document.createElement(k);a.textContent=v;p.append(a
 const main=document.querySelector('main');
 document.querySelector('#go').onclick=async()=>{
 main.replaceChildren();
+const files=Array.from(document.querySelector('#files').files);
+if(files.length===2){
+ const box=add(main,'article','');
+ const compare=async(a,b)=>{
+ box.replaceChildren();
+ add(box,'h2',a.name+' → '+b.name);
+ const flip=add(box,'button','Swap baseline and candidate');
+ flip.onclick=()=>compare(b,a);
+ try{
+ const body={baseline:JSON.parse(await a.text()),candidate:JSON.parse(await b.text())};
+ const response=await fetch('/compare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ if(!response.ok)throw Error('Check matching IDs, k and JSON format.');
+ const p=await response.json();
+ const pp=x=>(x*100).toFixed(1)+' pp';
+ add(box,'p','Mean change in exact match: '+pp(p.task_macro_delta)+' · 95% bootstrap interval: '+p.bootstrap_95.map(pp).join(' to '));
+ add(box,'strong',Object.entries(p.language_delta).map(([k,v])=>k+' '+pp(v)).join('  /  '));
+ add(box,'p','New regressions: '+p.changes.filter(c=>c.change==='regression').length+' · Missing or invalid references: '+p.candidate_invalid_evidence);
+ for(const c of p.changes) add(box,'div',c.change+' · '+c.task+' / '+c.sample+' '+[...c.missed,...c.unsupported].join(', '));
+ add(box,'small',p.warnings.join(' '));
+ }catch(e){add(box,'p',e.message)}
+ };
+ await compare(files[0],files[1]);
+}
 for(const file of document.querySelector('#files').files){
 const panel=add(main,'article',file.name);
 const res=await fetch('/evaluate',{method:'POST',body:await file.text(),headers:{'Content-Type':'application/json'}});

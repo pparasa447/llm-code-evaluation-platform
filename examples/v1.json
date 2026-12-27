@@ -175,6 +175,187 @@
         42,
         100
       ]
+    },
+    {
+      "task": "py-window",
+      "sample": "1",
+      "issues": [],
+      "evidence": [],
+      "rationale": "No defect identified.",
+      "outputs": []
+    },
+    {
+      "task": "py-window",
+      "sample": "2",
+      "issues": [
+        "initialization",
+        "boundary"
+      ],
+      "evidence": [
+        2
+      ],
+      "rationale": "Seed from the first window, then slide one position through len(a)-k inclusive. Negative-only data and a maximum in the last window isolate the two defects.",
+      "outputs": [
+        -1,
+        11,
+        7
+      ]
+    },
+    {
+      "task": "java-search",
+      "sample": "1",
+      "issues": [],
+      "evidence": [],
+      "rationale": "No defect identified.",
+      "outputs": []
+    },
+    {
+      "task": "java-search",
+      "sample": "2",
+      "issues": [
+        "boundary"
+      ],
+      "evidence": [
+        2
+      ],
+      "rationale": "The interval is closed. Continue while l <= h so the last candidate is checked.",
+      "outputs": [
+        0,
+        2,
+        -1
+      ]
+    },
+    {
+      "task": "cpp-prefix",
+      "sample": "1",
+      "issues": [],
+      "evidence": [],
+      "rationale": "No defect identified.",
+      "outputs": []
+    },
+    {
+      "task": "cpp-prefix",
+      "sample": "2",
+      "issues": [
+        "overflow"
+      ],
+      "evidence": [
+        2
+      ],
+      "rationale": "Signed int addition may overflow before conversion. Accumulate in long long.",
+      "outputs": [
+        [
+          2147483647,
+          2147483648
+        ],
+        [
+          -2,
+          1
+        ],
+        []
+      ]
+    },
+    {
+      "task": "py-state",
+      "sample": "1",
+      "issues": [
+        "shared_state"
+      ],
+      "evidence": [
+        2
+      ],
+      "rationale": "Default list persists between calls. Return [x] directly. Each case below is a sequence of calls, reporting the final list.",
+      "outputs": [
+        [
+          2
+        ],
+        [
+          5
+        ],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "task": "py-state",
+      "sample": "2",
+      "issues": [
+        "shared_state"
+      ],
+      "evidence": [
+        2
+      ],
+      "rationale": "Default list persists between calls. Return [x] directly. Each case below is a sequence of calls, reporting the final list.",
+      "outputs": [
+        [
+          2
+        ],
+        [
+          5
+        ],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "task": "cpp-order",
+      "sample": "1",
+      "issues": [],
+      "evidence": [],
+      "rationale": "Sorting makes duplicates contiguous. The erase range removes the unspecified tail.",
+      "outputs": [
+        [
+          1,
+          3
+        ],
+        [],
+        [
+          -1
+        ]
+      ]
+    },
+    {
+      "task": "cpp-order",
+      "sample": "2",
+      "issues": [],
+      "evidence": [],
+      "rationale": "Sorting makes duplicates contiguous. The erase range removes the unspecified tail.",
+      "outputs": [
+        [
+          1,
+          3
+        ],
+        [],
+        [
+          -1
+        ]
+      ]
+    },
+    {
+      "task": "java-count",
+      "sample": "1",
+      "issues": [],
+      "evidence": [],
+      "rationale": "HashSet admits a null element and counts it once. The list itself is non-null.",
+      "outputs": [
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "task": "java-count",
+      "sample": "2",
+      "issues": [],
+      "evidence": [],
+      "rationale": "HashSet admits a null element and counts it once. The list itself is non-null.",
+      "outputs": [
+        2,
+        1,
+        0
+      ]
     }
   ]
 }

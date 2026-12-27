@@ -1,0 +1,105 @@
+{
+  "bank_sha256": "84647299b41af1f92922f008bdb6f9822e0995f4e415db7cc45542963644aca3",
+  "runs": [
+    "d2bce257387d8ed1e6ff7754d70e3d71f8c025e5502468274280be66497ff3fe",
+    "3945daf6c4b1170d52dd6c6bf0cccafaba8a9439293766e4a2a1653a2ec1f330"
+  ],
+  "task_macro_delta": 0.16666666666666666,
+  "bootstrap_95": [
+    0.0,
+    0.3333333333333333
+  ],
+  "language_delta": {
+    "C++": 0.16666666666666666,
+    "Java": 0.25,
+    "Python": 0.1
+  },
+  "task_delta": {
+    "cpp-max": 0,
+    "cpp-order": 0,
+    "cpp-prefix": 0.5,
+    "java-clamp": 0,
+    "java-count": 0,
+    "java-mean": 0.5,
+    "java-search": 0.5,
+    "py-boundary": 0,
+    "py-dedup": 0,
+    "py-retry": 0.5,
+    "py-state": -0.5,
+    "py-window": 0.5
+  },
+  "changes": [
+    {
+      "task": "cpp-prefix",
+      "sample": "1",
+      "change": "gain",
+      "missed": [],
+      "unsupported": []
+    },
+    {
+      "task": "java-mean",
+      "sample": "1",
+      "change": "gain",
+      "missed": [],
+      "unsupported": []
+    },
+    {
+      "task": "java-search",
+      "sample": "1",
+      "change": "gain",
+      "missed": [],
+      "unsupported": []
+    },
+    {
+      "task": "py-retry",
+      "sample": "1",
+      "change": "gain",
+      "missed": [],
+      "unsupported": []
+    },
+    {
+      "task": "py-state",
+      "sample": "1",
+      "change": "regression",
+      "missed": [
+        "shared_state"
+      ],
+      "unsupported": []
+    },
+    {
+      "task": "py-window",
+      "sample": "1",
+      "change": "gain",
+      "missed": [],
+      "unsupported": []
+    }
+  ],
+  "candidate_errors": {
+    "boundary": {
+      "missed": 1
+    },
+    "shared_state": {
+      "missed": 1
+    }
+  },
+  "candidate_invalid_evidence": 0,
+  "warnings": [
+    "Small synthetic bank. Inspect regressions even when average improves."
+  ],
+  "human": {
+    "samples": 3,
+    "agreement": 0.6666666666666666,
+    "kappa": 0.39999999999999986,
+    "adjudicate": [
+      {
+        "task": "py-state",
+        "sample": "1"
+      },
+      {
+        "task": "java-search",
+        "sample": "1"
+      }
+    ]
+  },
+  "gate": "review"
+}

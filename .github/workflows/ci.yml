@@ -13,8 +13,11 @@ jobs:
       - run: pip install -r requirements.txt pytest httpx
       - run: python -m pytest -q
       - run: python evaluator.py examples/v1.json examples/v2.json > scores.jsonl
+      - run: python audit.py examples/v1.json examples/v2.json --grades examples/calibration.csv > comparison.json
       - uses: actions/upload-artifact@v4
         with:
           name: synthetic-scores
-          path: scores.jsonl
+          path: |
+            scores.jsonl
+            comparison.json
       - run: docker build -t review-lab .
