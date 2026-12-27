@@ -1,0 +1,188 @@
+{
+  "model": "synthetic-demo",
+  "prompt_version": "v2",
+  "reviews": [
+    {
+      "task": "py-boundary",
+      "sample": "1",
+      "issues": [],
+      "evidence": [],
+      "rationale": "No defect identified.",
+      "outputs": [
+        999,
+        999,
+        999
+      ]
+    },
+    {
+      "task": "py-boundary",
+      "sample": "2",
+      "issues": [
+        "boundary"
+      ],
+      "evidence": [
+        2
+      ],
+      "rationale": "Use >= 0. For [0, -1, 2], expect 2.",
+      "outputs": [
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "task": "py-dedup",
+      "sample": "1",
+      "issues": [],
+      "evidence": [],
+      "rationale": "Correct for the specified hashable integers. Preserve insertion order.",
+      "outputs": [
+        [
+          3,
+          1
+        ],
+        [],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "task": "py-dedup",
+      "sample": "2",
+      "issues": [],
+      "evidence": [],
+      "rationale": "Correct for the specified hashable integers. Preserve insertion order.",
+      "outputs": [
+        [
+          3,
+          1
+        ],
+        [],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "task": "java-mean",
+      "sample": "1",
+      "issues": [
+        "precision"
+      ],
+      "evidence": [
+        2
+      ],
+      "rationale": "Cast sum to double before division. Odd sums can produce fractional results.",
+      "outputs": [
+        1.5,
+        2,
+        -0.5
+      ]
+    },
+    {
+      "task": "java-mean",
+      "sample": "2",
+      "issues": [
+        "precision"
+      ],
+      "evidence": [
+        2
+      ],
+      "rationale": "Cast sum to double before division. Odd sums can produce fractional results.",
+      "outputs": [
+        1.5,
+        2,
+        -0.5
+      ]
+    },
+    {
+      "task": "cpp-max",
+      "sample": "1",
+      "issues": [
+        "initialization"
+      ],
+      "evidence": [
+        2
+      ],
+      "rationale": "Start at a.front(). All-negative vectors expose the defect.",
+      "outputs": [
+        -2,
+        0,
+        5
+      ]
+    },
+    {
+      "task": "cpp-max",
+      "sample": "2",
+      "issues": [
+        "initialization"
+      ],
+      "evidence": [
+        2
+      ],
+      "rationale": "Start at a.front(). All-negative vectors expose the defect.",
+      "outputs": [
+        -2,
+        0,
+        5
+      ]
+    },
+    {
+      "task": "py-retry",
+      "sample": "1",
+      "issues": [
+        "zero_division"
+      ],
+      "evidence": [
+        2
+      ],
+      "rationale": "Handle total == 0 explicitly.",
+      "outputs": [
+        0,
+        0.25,
+        1
+      ]
+    },
+    {
+      "task": "py-retry",
+      "sample": "2",
+      "issues": [
+        "zero_division"
+      ],
+      "evidence": [
+        2
+      ],
+      "rationale": "Handle total == 0 explicitly.",
+      "outputs": [
+        0,
+        0.25,
+        1
+      ]
+    },
+    {
+      "task": "java-clamp",
+      "sample": "1",
+      "issues": [],
+      "evidence": [],
+      "rationale": "Both endpoints and out-of-range values are handled.",
+      "outputs": [
+        0,
+        42,
+        100
+      ]
+    },
+    {
+      "task": "java-clamp",
+      "sample": "2",
+      "issues": [],
+      "evidence": [],
+      "rationale": "Both endpoints and out-of-range values are handled.",
+      "outputs": [
+        0,
+        42,
+        100
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Code review lab</title>
+<style>body{font:16px/1.5 system-ui;color:#182d44;background:#eff4f8;margin:5% auto;max-width:960px;padding:1rem}article{padding:20px;background:white;border-radius:12px;margin:1rem 0}button{background:#005c62;color:white;padding:12px;border:0;border-radius:6px}td,th{padding:9px;text-align:left;border-bottom:1px solid #ddd}strong{color:#006669}table{width:100%}</style>
+<strong>ENGINEERING EVALUATION</strong><h1>Compare code reviews</h1>
+<p>Select one or more run JSON files. Compare runs with the same tasks and sample counts. Files go to this API for scoring.</p>
+<input type="file" multiple accept=".json" id="files"><button id="go">Compare runs</button>
+<main></main><script>
+const add=(p,k,v)=>{const a=document.createElement(k);a.textContent=v;p.append(a);return a};
+const main=document.querySelector('main');
+document.querySelector('#go').onclick=async()=>{
+main.replaceChildren();
+for(const file of document.querySelector('#files').files){
+const panel=add(main,'article',file.name);
+const res=await fetch('/evaluate',{method:'POST',body:await file.text(),headers:{'Content-Type':'application/json'}});
+if(!res.ok){add(panel,'p','Invalid submission. Check schema and task IDs.');continue}
+const r=await res.json();
+add(panel,'h2',r.model+' / '+r.prompt);
+add(panel,'strong',['coverage','exact_match','precision','recall','f1','pass_at_k'].map(k=>(k==='pass_at_k'?'pass@'+r.k:k)+' '+(r[k]==null?'—':(100*r[k]).toFixed(1)+'%')).join('  ·  '));
+add(panel,'p',r.reviews+' reviews · '+r.eligible_tasks.length+' tasks eligible for pass@k');
+const table=add(panel,'table','');const header=table.insertRow();
+for(const k of ['Task / sample','Missed','Unsupported','Evidence','Output']) add(header,'th',k);
+for(const x of r.rows){const tr=table.insertRow();for(const v of [x.task+' / '+x.sample,x.missed.join(', '),x.unsupported.join(', '),x.missing_evidence?'Missing':x.invalid_lines.join(', '),x.output_pass==null?'—':x.output_pass?'Pass':'Fail'])add(tr,'td',v)}
+}}
+</script></html>
