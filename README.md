@@ -72,3 +72,7 @@ python audit.py examples/v1.json examples/v2.json --gate
 POST /compare accepts baseline and candidate Run objects. It rejects unmatched task/sample IDs or mismatched k. Pairing uses sample IDs, so use a consistent experimental design. The comparison takes the mean exact-match difference within each task and weights tasks equally. The single-run score weights reviews equally. The 95% percentile interval resamples whole tasks 2,000 times using seed 42. Here it spans 0.0 to 33.3 percentage points. With twelve constructed tasks this is an exploratory diagnostic, not a significance claim. Fingerprints identify the task bank and normalized run objects.
 
 The gate checks exact-to-incorrect label changes and missing or out-of-range candidate evidence. It does not gate Pass@k or reviewer decisions. A valid line number cannot prove that a cited claim is true. The workflow archives synthetic comparisons and tests both gate outcomes.
+
+## Machine learning extension
+
+Train and compare a scikit-learn review-risk baseline and an optional PyTorch neural classifier using task-disjoint folds. Optional local SentenceTransformer retrieval ranks source-line evidence with cosine similarity. See [ML guide](ML_GUIDE.md) for reproduction, data contracts and limitations.
